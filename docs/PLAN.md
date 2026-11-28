@@ -219,17 +219,17 @@ the pilot changes root-level setup or navigation.
 
 Success criteria:
 
-- [ ] An integration test proves a routine payable claim can complete through
+- [x] An integration test proves a routine payable claim can complete through
   the API and a material claim cannot pass payment until handler sign-off.
-- [ ] An isolation test fails if any runtime import, backend response, agent
+- [x] An isolation test fails if any runtime import, backend response, agent
   tool or retrieval input references `data/evals/`.
-- [ ] A clean local start with `npm run dev` serves the FastAPI backend and React
+- [x] A clean local start with `npm run dev` serves the FastAPI backend and React
   dashboard, and the documented single-claim and queue commands work from a
   PowerShell terminal.
-- [ ] `docs/STATUS.md` accurately lists implemented behaviour, commands, known
+- [x] `docs/STATUS.md` accurately lists implemented behaviour, commands, known
   pilot limitations and the fact that all NLNG-inspired data and authority are
   synthetic.
-- [ ] `npm run check:python` and `npm run check:ts` pass: Ruff, Pyright, Pytest
+- [x] `npm run check:python` and `npm run check:ts` pass: Ruff, Pyright, Pytest
   with 80% coverage, Prettier, ESLint, TypeScript and Vitest with 80% coverage.
 
 ## Explicitly out of scope
