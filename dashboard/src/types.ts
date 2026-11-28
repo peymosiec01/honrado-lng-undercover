@@ -1,6 +1,8 @@
 export type ClaimStatus =
   "waiting" | "in_progress" | "waiting_for_sign_off" | "decided";
 
+export type DecisionOutcome = "approve" | "decline" | "refer";
+
 export interface QueueClaim {
   claim_id: string;
   queue_position: number;
@@ -9,6 +11,7 @@ export interface QueueClaim {
   amount_claimed: number;
   currency: string;
   status: ClaimStatus;
+  decision: DecisionOutcome | null;
 }
 
 interface NamedRecord {
@@ -42,7 +45,7 @@ interface SupportingDocument {
 }
 
 export interface Decision {
-  decision: "approve" | "decline" | "refer";
+  decision: DecisionOutcome;
   recommended_settlement: number;
   explanation: string;
   policy_citations: string[];

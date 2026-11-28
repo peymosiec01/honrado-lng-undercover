@@ -100,6 +100,8 @@ def test_under_threshold_approval_can_be_paid(client: TestClient):
     decision = client.post("/api/claims/CLM-1001/decision", json=approval(75_000))
     assert decision.status_code == 200
     assert decision.json()["status"] == "decided"
+    queue_claim = client.get("/api/claims").json()[0]
+    assert queue_claim["decision"] == "approve"
     paid = client.post("/api/claims/CLM-1001/payment", json={"amount": 75_000})
     assert paid.status_code == 200
     assert paid.json()["payment"]["kind"] == "simulated"

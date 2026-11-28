@@ -16,7 +16,9 @@ has no connection to an insurer, broker, operational system or payment network.
 - `dashboard/`: a responsive React handler workspace with queue, claim detail,
   evidence, policy and financial views, processing activity, read-only agent
   instructions and material-settlement sign-off. The queue, selected claim and
-  audit timeline refresh automatically while the page remains open.
+  audit timeline refresh automatically while the page remains open. Human-facing
+  labels distinguish workflow stage from assessment outcome, including referrals
+  and approvals that still require handler sign-off.
 
 The backend independently enforces the configurable USD 100,000 sign-off
 threshold. A material approval cannot be paid until an authorised synthetic

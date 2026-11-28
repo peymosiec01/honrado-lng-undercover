@@ -1,4 +1,5 @@
 import { localDate, localDateTime, money } from "./format";
+import { outcomeLabel, stageLabel, stageTone } from "./labels";
 import type { AuditEvent, ClaimDetail as ClaimDetailType } from "./types";
 
 interface Props {
@@ -7,6 +8,12 @@ interface Props {
   signingOff: boolean;
   signOffError: string | null;
   onSignOff: () => void;
+}
+
+function recommendedSettlement(claim: ClaimDetailType): string {
+  if (!claim.decision) return "Pending";
+  if (claim.decision.decision !== "approve") return "Not applicable";
+  return money(claim.decision.recommended_settlement);
 }
 
 function FinancialSummary({ claim }: Readonly<{ claim: ClaimDetailType }>) {
@@ -28,7 +35,7 @@ function FinancialSummary({ claim }: Readonly<{ claim: ClaimDetailType }>) {
         </div>
         <div>
           <dt>Recommended</dt>
-          <dd>{money(claim.decision?.recommended_settlement ?? 0)}</dd>
+          <dd>{recommendedSettlement(claim)}</dd>
         </div>
       </dl>
       {claim.calculation ? (
@@ -42,7 +49,11 @@ function FinancialSummary({ claim }: Readonly<{ claim: ClaimDetailType }>) {
           <p>Result: {money(claim.calculation.recommended_settlement)}</p>
         </div>
       ) : (
-        <p>No settlement calculation has been recorded.</p>
+        <p>
+          {claim.decision && claim.decision.decision !== "approve"
+            ? "A settlement calculation is not applicable to this outcome."
+            : "No settlement calculation has been recorded yet."}
+        </p>
       )}
     </section>
   );
@@ -56,11 +67,26 @@ function Decision({ claim }: Readonly<{ claim: ClaimDetailType }>) {
   return (
     <section className="panel" aria-labelledby="decision-heading">
       <div className="section-heading">
-        <h3 id="decision-heading">Decision</h3>
+        <h3 id="decision-heading">Assessment outcome</h3>
         <span className={`decision decision-${claim.decision.decision}`}>
-          {claim.decision.decision}
+          {outcomeLabel(claim.decision.decision)}
         </span>
       </div>
+      <p className="outcome-guidance">
+        {claim.decision.decision === "refer"
+          ? "Referred, not declined. Human or specialist review is required."
+          : null}
+        {claim.decision.decision === "approve" &&
+        claim.status === "waiting_for_sign_off"
+          ? "Approval is recommended, but it is not final until handler sign-off."
+          : null}
+        {claim.decision.decision === "approve" && claim.status === "decided"
+          ? "The approval assessment is complete. Any recorded payment is simulated."
+          : null}
+        {claim.decision.decision === "decline"
+          ? "The claim was declined against the supplied policy and evidence."
+          : null}
+      </p>
       <p>{claim.decision.explanation}</p>
       <p>
         <strong>Policy citations:</strong>{" "}
@@ -118,8 +144,10 @@ export function ClaimDetail(props: Readonly<Props>) {
           <p className="eyebrow">Claim {claim.claim_id}</p>
           <h2 id="claim-heading">{claim.summary}</h2>
         </div>
-        <span className={`status status-${claim.status}`}>
-          {claim.status.replaceAll("_", " ")}
+        <span
+          className={`status status-${stageTone(claim.status, claim.decision?.decision ?? null)}`}
+        >
+          {stageLabel(claim.status, claim.decision?.decision ?? null)}
         </span>
       </header>
       <p className="subtle">

@@ -1,12 +1,6 @@
 import { money } from "./format";
+import { outcomeLabel, stageLabel, stageTone } from "./labels";
 import type { QueueClaim } from "./types";
-
-const statusLabel: Record<QueueClaim["status"], string> = {
-  waiting: "Waiting",
-  in_progress: "In progress",
-  waiting_for_sign_off: "Waiting for sign-off",
-  decided: "Decided",
-};
 
 interface Props {
   claims: QueueClaim[];
@@ -35,12 +29,18 @@ export function ClaimQueue({ claims, selectedId, onSelect }: Readonly<Props>) {
           >
             <span className="claim-card-heading">
               <strong>{claim.claim_id}</strong>
-              <span className={`status status-${claim.status}`}>
-                {statusLabel[claim.status]}
+              <span
+                className={`status status-${stageTone(claim.status, claim.decision)}`}
+              >
+                {stageLabel(claim.status, claim.decision)}
               </span>
             </span>
             <span>{claim.summary}</span>
             <span className="claim-class">{claim.coverage_class}</span>
+            <span className="claim-outcome">
+              Assessment outcome:{" "}
+              {claim.decision ? outcomeLabel(claim.decision) : "Not recorded"}
+            </span>
             <span className="money">{money(claim.amount_claimed)}</span>
           </button>
         </li>

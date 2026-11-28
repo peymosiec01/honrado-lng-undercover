@@ -82,18 +82,23 @@ class ClaimRepository:
         """Return queue summaries in stable processing order."""
         states = self._states()
         coverage = self._index("coverage_classes.json", "coverage_class_id")
-        return [
-            {
-                "claim_id": claim["claim_id"],
-                "queue_position": claim["queue_position"],
-                "summary": claim["summary"],
-                "coverage_class": coverage[claim["coverage_class_id"]]["name"],
-                "amount_claimed": claim["amount_claimed"],
-                "currency": self.data["company.json"]["currency"],
-                "status": states[claim["claim_id"]]["status"],
-            }
-            for claim in sorted(self.claims, key=lambda item: item["queue_position"])
-        ]
+        summaries = []
+        for claim in sorted(self.claims, key=lambda item: item["queue_position"]):
+            state = states[claim["claim_id"]]
+            decision = self._decode(state["decision_json"])
+            summaries.append(
+                {
+                    "claim_id": claim["claim_id"],
+                    "queue_position": claim["queue_position"],
+                    "summary": claim["summary"],
+                    "coverage_class": coverage[claim["coverage_class_id"]]["name"],
+                    "amount_claimed": claim["amount_claimed"],
+                    "currency": self.data["company.json"]["currency"],
+                    "status": state["status"],
+                    "decision": decision["decision"] if decision else None,
+                }
+            )
+        return summaries
 
     def claim_context(self, claim_id: str) -> dict[str, Any] | None:
         """Return all policy and evidence context for one claim."""

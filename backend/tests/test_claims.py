@@ -19,6 +19,7 @@ def test_queue_is_in_stable_order(client: TestClient):
         "CLM-1006",
     ]
     assert claims[0]["currency"] == "USD"
+    assert claims[0]["decision"] is None
 
 
 def test_claim_context_joins_business_records(client: TestClient):

@@ -7,7 +7,12 @@ import {
 } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { App } from "./App";
-import type { ClaimDetail, ClaimStatus, QueueClaim } from "./types";
+import type {
+  ClaimDetail,
+  ClaimStatus,
+  DecisionOutcome,
+  QueueClaim,
+} from "./types";
 
 type FetchInput = string | URL | Request;
 
@@ -64,7 +69,10 @@ function detail(status: ClaimStatus = "waiting"): ClaimDetail {
   };
 }
 
-function queue(status: ClaimStatus = "waiting"): QueueClaim[] {
+function queue(
+  status: ClaimStatus = "waiting",
+  decision: DecisionOutcome | null = null,
+): QueueClaim[] {
   return [
     {
       claim_id: "CLM-1001",
@@ -74,6 +82,7 @@ function queue(status: ClaimStatus = "waiting"): QueueClaim[] {
       amount_claimed: 125_000,
       currency: "USD",
       status,
+      decision,
     },
   ];
 }
@@ -98,7 +107,9 @@ function mockApi(claim = detail()) {
       const path = pathOf(input);
       calls.push(`${init?.method ?? "GET"} ${path}`);
       if (path === "/api/claims")
-        return Promise.resolve(json(queue(claim.status)));
+        return Promise.resolve(
+          json(queue(claim.status, claim.decision?.decision ?? null)),
+        );
       if (path === "/api/agent/instructions")
         return Promise.resolve(
           json({ instructions: "Use supplied evidence only." }),
@@ -213,6 +224,7 @@ it("signs off a material recommendation and refreshes activity", async () => {
   fireEvent.click(
     await screen.findByRole("button", { name: "Sign off recommendation" }),
   );
+  expect(screen.getAllByText("Approval recommended").length).toBeGreaterThan(0);
   expect(await screen.findByText("Signed off by Amaka Okafor.")).toBeDefined();
   expect(
     calls.some((call) => call === "POST /api/claims/CLM-1001/sign-off"),
@@ -260,6 +272,37 @@ it("automatically refreshes a waiting claim and queue when a decision arrives", 
       calls.filter((call) => call === "GET /api/claims").length,
     ).toBeGreaterThan(1);
   });
-  expect(screen.getByText("decline")).toBeDefined();
-  expect(screen.getAllByText("Decided").length).toBeGreaterThan(0);
+  expect(screen.getAllByText("Declined").length).toBeGreaterThan(0);
+  expect(screen.getAllByText("Closed - declined").length).toBeGreaterThan(0);
+});
+
+it("shows a completed referral as referred for review rather than decided", async () => {
+  const referred = detail("decided");
+  referred.decision = {
+    decision: "refer",
+    recommended_settlement: 0,
+    explanation:
+      "Specialist review is required. The claim remains open for review.",
+    policy_citations: ["Section 5"],
+    evidence: ["Environmental report"],
+    referral_requirements: ["Environmental specialist assessment"],
+  };
+  mockApi(referred);
+  render(<App />);
+  expect(await screen.findByText("Referred for review")).toBeDefined();
+  expect(
+    await screen.findByRole("heading", { name: "Assessment outcome" }),
+  ).toBeDefined();
+  expect(screen.getAllByText("Referred").length).toBeGreaterThan(0);
+  expect(
+    screen.getByText(
+      "Referred, not declined. Human or specialist review is required.",
+    ),
+  ).toBeDefined();
+  expect(screen.getByText("Not applicable")).toBeDefined();
+  expect(
+    screen.getByText(
+      "A settlement calculation is not applicable to this outcome.",
+    ),
+  ).toBeDefined();
 });

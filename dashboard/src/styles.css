@@ -171,6 +171,11 @@ small {
   color: var(--slate);
   font-size: 0.8rem;
 }
+.claim-outcome {
+  color: var(--forest);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
 .money {
   font:
     500 0.85rem "Roboto Mono",
@@ -201,6 +206,18 @@ small {
   color: #8b1111;
 }
 .status-decided {
+  background: #e6f3eb;
+  color: #00612d;
+}
+.status-warning {
+  background: #fff2a8;
+  color: #554700;
+}
+.status-declined {
+  background: #ffe4e4;
+  color: #8b1111;
+}
+.status-approved {
   background: #e6f3eb;
   color: #00612d;
 }
@@ -271,6 +288,9 @@ dd {
 .decision-refer {
   background: #fff2a8;
   color: #554700;
+}
+.outcome-guidance {
+  font-weight: 600;
 }
 .sign-off {
   border: 2px solid var(--yellow);
