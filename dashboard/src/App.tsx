@@ -66,14 +66,18 @@ export function App() {
   }, [selectedId]);
 
   useEffect(() => {
-    if (!selectedId || claim?.status !== "in_progress") return undefined;
+    const refresh = async () => {
+      const requests = [loadQueue()];
+      if (selectedId) requests.push(loadClaim(selectedId));
+      await Promise.all(requests);
+    };
     const timer = window.setInterval(() => {
-      void loadClaim(selectedId);
+      void refresh().catch(() => undefined);
     }, 1000);
     return () => {
       window.clearInterval(timer);
     };
-  }, [claim?.status, loadClaim, selectedId]);
+  }, [loadClaim, loadQueue, selectedId]);
 
   const signOff = async () => {
     if (!selectedId) return;

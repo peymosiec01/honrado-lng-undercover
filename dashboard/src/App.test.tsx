@@ -235,15 +235,31 @@ it("shows a failed sign-off without changing the claim", async () => {
   expect(await screen.findByRole("alert")).toBeDefined();
 });
 
-it("polls activity while a claim is in progress", async () => {
+it("automatically refreshes a waiting claim and queue when a decision arrives", async () => {
   vi.useFakeTimers({ shouldAdvanceTime: true });
-  const calls = mockApi(detail("in_progress"));
+  const liveClaim = detail("waiting");
+  const calls = mockApi(liveClaim);
   render(<App />);
   await screen.findByText("Claim processing started");
+  liveClaim.status = "decided";
+  liveClaim.decision = {
+    decision: "decline",
+    recommended_settlement: 0,
+    explanation:
+      "The loss is excluded. The evidence confirms the excluded cause.",
+    policy_citations: ["Section 7"],
+    evidence: ["Engineering inspection report"],
+    referral_requirements: [],
+  };
   await vi.advanceTimersByTimeAsync(1100);
   await waitFor(() => {
     expect(
       calls.filter((call) => call.endsWith("/audit")).length,
     ).toBeGreaterThan(1);
+    expect(
+      calls.filter((call) => call === "GET /api/claims").length,
+    ).toBeGreaterThan(1);
   });
+  expect(screen.getByText("decline")).toBeDefined();
+  expect(screen.getAllByText("Decided").length).toBeGreaterThan(0);
 });
