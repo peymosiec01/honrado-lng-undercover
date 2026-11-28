@@ -1,0 +1,5 @@
+[
+  {"asset_id":"AST-001","entity_id":"ENT-001","name":"Train 4 Refrigeration Compressor C-410","asset_type":"rotating machinery","location":"Bonny LNG Plant, Train 4","insured_value":12000000},
+  {"asset_id":"AST-002","entity_id":"ENT-001","name":"Loading Jetty Transfer Arm LA-07","asset_type":"marine loading infrastructure","location":"Bonny LNG Marine Terminal","insured_value":2500000},
+  {"asset_id":"AST-003","entity_id":"ENT-002","name":"Gas Supply Pipeline Segment KP-42","asset_type":"pipeline","location":"Rivers State, kilometre point 42","insured_value":8000000}
+]

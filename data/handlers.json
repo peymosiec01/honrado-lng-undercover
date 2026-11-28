@@ -1,23 +1,5 @@
 [
-  {
-    "handler_id": "HND-01",
-    "name": "Dana Whitfield",
-    "role": "Senior Claims Handler",
-    "email": "dana.whitfield@undercover.example",
-    "can_approve_over_limit": true
-  },
-  {
-    "handler_id": "HND-02",
-    "name": "Marcus Oyelaran",
-    "role": "Claims Handler",
-    "email": "marcus.oyelaran@undercover.example",
-    "can_approve_over_limit": true
-  },
-  {
-    "handler_id": "HND-03",
-    "name": "Priya Raman",
-    "role": "Claims Handler",
-    "email": "priya.raman@undercover.example",
-    "can_approve_over_limit": true
-  }
+  {"handler_id":"HND-01","name":"Amaka Okafor","role":"Senior Claims Handler","email":"amaka.okafor@synthetic.example","can_sign_off_over_threshold":true},
+  {"handler_id":"HND-02","name":"Tunde Bello","role":"Claims Handler","email":"tunde.bello@synthetic.example","can_sign_off_over_threshold":false},
+  {"handler_id":"HND-03","name":"Ifeoma Eze","role":"Risk and Insurance Lead","email":"ifeoma.eze@synthetic.example","can_sign_off_over_threshold":true}
 ]

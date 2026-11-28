@@ -1,0 +1,10 @@
+[
+  {"document_id":"DOC-1001-A","claim_id":"CLM-1001","name":"Engineering inspection report","document_type":"engineering_report","content":"Inspection confirms accidental fracture of the actuator clevis on LA-07. Replacement and labour are estimated at USD 185,000. No pre-existing cracking or wear was observed."},
+  {"document_id":"DOC-1001-B","claim_id":"CLM-1001","name":"Repair quotation","document_type":"repair_estimate","content":"Approved vendor quotation: parts USD 140,000 and labour USD 45,000, total USD 185,000."},
+  {"document_id":"DOC-1002-A","claim_id":"CLM-1002","name":"Independent machinery report","document_type":"engineering_report","content":"Sudden blade liberation damaged the compressor rotor and casing. The failure is accidental and is not attributable to wear, corrosion or inadequate maintenance."},
+  {"document_id":"DOC-1002-B","claim_id":"CLM-1002","name":"Compressor repair estimate","document_type":"repair_estimate","content":"Rotor, casing repairs, transport and commissioning total USD 1,250,000."},
+  {"document_id":"DOC-1003-A","claim_id":"CLM-1003","name":"Production loss assessment","document_type":"financial_loss_assessment","content":"Verified insured gross profit loss after the first 24 hours is USD 600,000. The first 24-hour loss of USD 300,000 is excluded from the amount claimed."},
+  {"document_id":"DOC-1004-A","claim_id":"CLM-1004","name":"Metallurgy report","document_type":"engineering_report","content":"Wall loss developed gradually due to external corrosion. There is no evidence of sudden accidental damage."},
+  {"document_id":"DOC-1005-A","claim_id":"CLM-1005","name":"Emergency containment invoice","document_type":"environmental_report","content":"Emergency containment and initial recovery cost USD 420,000. Ecological impact testing and allocation of third-party liability are pending."},
+  {"document_id":"DOC-1006-A","claim_id":"CLM-1006","name":"Production estimate","document_type":"financial_loss_assessment","content":"Estimated gross profit loss after 24 hours is USD 210,000. No engineering causation report was supplied."}
+]

@@ -1,0 +1,5 @@
+[
+  {"coverage_class_id":"PROPERTY_MACHINERY","name":"Property Damage and Machinery Breakdown","description":"Physical loss or damage to scheduled property and sudden machinery breakdown."},
+  {"coverage_class_id":"BUSINESS_INTERRUPTION","name":"Business Interruption","description":"Insured gross profit loss following covered physical damage after the waiting period."},
+  {"coverage_class_id":"THIRD_PARTY_ENVIRONMENTAL","name":"Third-Party and Environmental Liability","description":"Established third-party liability and covered clean-up costs from a sudden incident."}
+]
