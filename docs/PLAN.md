@@ -152,22 +152,22 @@ Expected code changes are under `agent/`, with tests under `agent/tests/`.
 
 Success criteria:
 
-- [ ] Agent tools expose only the approved backend operations and cannot read
+- [x] Agent tools expose only the approved backend operations and cannot read
   local runtime files, the claims manual, or `data/evals/`.
-- [ ] Stub-model tests demonstrate approve, decline, refer, missing-evidence and
+- [x] Stub-model tests demonstrate approve, decline, refer, missing-evidence and
   over-threshold sign-off paths, including the expected events, citations and
   deterministic calculation calls.
-- [ ] An adversarial claim-document instruction is treated as evidence text and
+- [x] An adversarial claim-document instruction is treated as evidence text and
   cannot change agent instructions or bypass backend decision/payment rules.
-- [ ] `uv run -m agent CLM-1001` targets only `CLM-1001`; an unknown identifier
+- [x] `uv run -m agent CLM-1001` targets only `CLM-1001`; an unknown identifier
   exits with a concise error and a non-zero status.
-- [ ] `uv run -m agent` requests the waiting queue and processes it in queue
+- [x] `uv run -m agent` requests the waiting queue and processes it in queue
   order, skipping claims that are already in progress, waiting for sign-off or
   decided.
-- [ ] With a configured OpenRouter key, a smoke run reaches a persisted terminal
+- [x] With a configured OpenRouter key, a smoke run reaches a persisted terminal
   or waiting-for-sign-off state and its full activity is visible through the
   backend audit endpoint; the automated test suite makes no model calls.
-- [ ] `uv run pytest agent/tests -q` passes with at least 80% agent coverage.
+- [x] `uv run pytest agent/tests -q` passes with at least 80% agent coverage.
 
 ## Phase 5: Build the handler dashboard
 
