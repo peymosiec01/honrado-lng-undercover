@@ -117,20 +117,20 @@ blocked attempts, will be auditable.
 
 Success criteria:
 
-- [ ] Unit tests cover deductible, limit, sublimit, waiting-period adjustment,
+- [x] Unit tests cover deductible, limit, sublimit, waiting-period adjustment,
   prior-payment and zero-floor calculations using exact decimal results.
-- [ ] Recording an approval at or below USD 100,000 produces `decided`; recording
+- [x] Recording an approval at or below USD 100,000 produces `decided`; recording
   an approval above USD 100,000 produces `waiting_for_sign_off`.
-- [ ] A payment attempt for an unsigned over-threshold approval returns `409`,
+- [x] A payment attempt for an unsigned over-threshold approval returns `409`,
   creates no payment record, and records the blocked attempt in the audit trail.
-- [ ] After an authorised handler signs off the same approval, payment of the
+- [x] After an authorised handler signs off the same approval, payment of the
   exact recommended amount succeeds once and records both sign-off and simulated
   payment in the audit trail.
-- [ ] Declines and referrals cannot be paid, and a referral records the missing
+- [x] Declines and referrals cannot be paid, and a referral records the missing
   evidence or specialist review required without presenting it as a rejection.
-- [ ] Changing the threshold in `data/company.json` changes backend enforcement
+- [x] Changing the threshold in `data/company.json` changes backend enforcement
   without changing the agent prompt.
-- [ ] `uv run pytest backend/tests -q` passes with at least 80% backend coverage.
+- [x] `uv run pytest backend/tests -q` passes with at least 80% backend coverage.
 
 ## Phase 4: Implement the NLNG Insurance Claims Agent and CLI
 

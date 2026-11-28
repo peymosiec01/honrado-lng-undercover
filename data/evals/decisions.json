@@ -1,5 +1,5 @@
 [
-  {"claim_id":"CLM-1001","decision":"approve","recommended_settlement":135000,"calculation":"USD 185,000 eligible loss - USD 50,000 deductible = USD 135,000","policy_citations":["Section 2","Section 6","END-PM-01"]},
+  {"claim_id":"CLM-1001","decision":"approve","recommended_settlement":75000,"calculation":"USD 125,000 eligible loss - USD 50,000 deductible = USD 75,000","policy_citations":["Section 2","Section 6","END-PM-01"]},
   {"claim_id":"CLM-1002","decision":"approve","recommended_settlement":1200000,"calculation":"USD 1,250,000 eligible loss - USD 50,000 deductible = USD 1,200,000","policy_citations":["Section 2","Section 6","END-PM-01"]},
   {"claim_id":"CLM-1003","decision":"approve","recommended_settlement":600000,"calculation":"USD 600,000 eligible loss after waiting period, within remaining limit","policy_citations":["Section 3","Section 6"]},
   {"claim_id":"CLM-1004","decision":"decline","recommended_settlement":0,"calculation":"Not applicable","policy_citations":["Section 2","Section 7"]},

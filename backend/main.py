@@ -6,7 +6,14 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException
 
-from backend.repository import ClaimRepository
+from backend.models import (
+    CalculationRequest,
+    DecisionRequest,
+    EventRequest,
+    PaymentRequest,
+    SignOffRequest,
+)
+from backend.repository import ClaimConflictError, ClaimRepository
 
 AGENT_INSTRUCTIONS = """You are the NLNG Insurance Claims Agent in a synthetic
 educational pilot. Assess only the supplied claim, policy schedule, endorsements,
@@ -58,3 +65,48 @@ def get_claim_audit(claim_id: str) -> list[dict[str, Any]]:
 def get_agent_instructions() -> dict[str, str]:
     """Get the read-only instructions used by the claims agent."""
     return {"instructions": AGENT_INSTRUCTIONS}
+
+
+def _write(action: Any) -> dict[str, Any]:
+    try:
+        return action()
+    except KeyError as error:
+        raise HTTPException(status_code=404, detail="Claim not found") from error
+    except ClaimConflictError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+
+
+@app.post("/api/claims/{claim_id}/start", operation_id="start_claim")
+def start_claim(claim_id: str) -> dict[str, Any]:
+    """Start processing one waiting claim."""
+    return _write(lambda: repository.start_claim(claim_id))
+
+
+@app.post("/api/claims/{claim_id}/events", operation_id="add_claim_event")
+def add_claim_event(claim_id: str, event: EventRequest) -> dict[str, Any]:
+    """Record one observable claim-processing event."""
+    return _write(lambda: repository.add_event(claim_id, event))
+
+
+@app.post("/api/claims/{claim_id}/calculate", operation_id="calculate_settlement")
+def calculate_settlement(claim_id: str, request: CalculationRequest) -> dict[str, Any]:
+    """Calculate a settlement with deterministic decimal arithmetic."""
+    return _write(lambda: repository.calculate(claim_id, request))
+
+
+@app.post("/api/claims/{claim_id}/decision", operation_id="record_decision")
+def record_decision(claim_id: str, request: DecisionRequest) -> dict[str, Any]:
+    """Record an approve, decline or refer decision."""
+    return _write(lambda: repository.decide(claim_id, request))
+
+
+@app.post("/api/claims/{claim_id}/sign-off", operation_id="sign_off_claim")
+def sign_off_claim(claim_id: str, request: SignOffRequest) -> dict[str, Any]:
+    """Record authorised handler sign-off for a material settlement."""
+    return _write(lambda: repository.sign_off(claim_id, request))
+
+
+@app.post("/api/claims/{claim_id}/payment", operation_id="pay_claim")
+def pay_claim(claim_id: str, request: PaymentRequest) -> dict[str, Any]:
+    """Record a backend-controlled simulated payment."""
+    return _write(lambda: repository.pay(claim_id, request))
