@@ -168,7 +168,7 @@ button:focus-visible {
 .claim-class,
 .subtle,
 small {
-  color: var(--slate);
+  /* color: var(--slate); */
   font-size: 0.8rem;
 }
 .claim-outcome {
