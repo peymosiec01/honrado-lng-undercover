@@ -2,7 +2,7 @@
 
 ## Outcome
 
-Build the first synthetic NLNG Insurance Claims pilot on the existing FastAPI,
+Build the first synthetic H-LNG Insurance Claims pilot on the existing FastAPI,
 SQLite, LangChain, React and Playwright skeleton. The finished pilot will let a
 handler view the queue and claim evidence, run the agent on one claim or the
 waiting queue, follow observable processing events, inspect the decision and
@@ -25,7 +25,7 @@ the agent will not read them.
 ## Phase 1: Adapt the synthetic business data
 
 Replace the travel-insurance runtime dataset with a compact, internally
-consistent synthetic NLNG-inspired dataset. Define all three coverage classes,
+consistent synthetic H-LNG-inspired dataset. Define all three coverage classes,
 insured entities and assets, policy schedules and endorsements, incident
 reports, supporting evidence, claim history, handlers, and queue claims. Keep
 `CLM-1001` as a valid queue identifier. Include routine approvals below and
@@ -132,7 +132,7 @@ Success criteria:
   without changing the agent prompt.
 - [x] `uv run pytest backend/tests -q` passes with at least 80% backend coverage.
 
-## Phase 4: Implement the NLNG Insurance Claims Agent and CLI
+## Phase 4: Implement the H-LNG Insurance Claims Agent and CLI
 
 Replace the hello-world tool with narrowly scoped backend API tools. The agent
 will obtain full claim context and its instructions only through the API, post
@@ -172,7 +172,7 @@ Success criteria:
 ## Phase 5: Build the handler dashboard
 
 Replace the health page with a responsive handler workspace using the proposed
-NLNG-inspired tokens in `docs/BRAND.md`. Provide a queue with labelled statuses,
+H-LNG-inspired tokens in `docs/BRAND.md`. Provide a queue with labelled statuses,
 a full claim detail view, incident and evidence sections, insured asset/entity
 and policy details, financial figures and calculation breakdown, decision and
 policy citations, an observable activity timeline, and a read-only instructions
@@ -180,7 +180,7 @@ view. Poll while a claim is in progress so agent events appear without a page
 reload. For over-threshold approvals, show the reason payment is blocked and an
 explicit handler sign-off action; never imply a real transfer of money.
 
-Use British English, en-NG date presentation, WAT times, USD claim amounts,
+Use British English, en-GB date presentation, WAT times, USD claim amounts,
 accessible status labels in addition to colour, keyboard-operable controls and
 WCAG 2.2 AA colour contrast. Keep the UI dependency-light and fully typed.
 
@@ -202,7 +202,7 @@ Success criteria:
 - [x] Status meaning never relies on colour alone; keyboard focus, headings,
   labels and contrast pass automated accessibility assertions and visual review.
 - [x] The page uses the specified green, blue, yellow, typography and surface
-  tokens without presenting the educational simulation as an official NLNG
+  tokens without presenting the educational simulation as an official H-LNG
   system.
 - [x] `npm run check:ts` passes with at least 80% dashboard unit test coverage.
 
@@ -227,14 +227,14 @@ Success criteria:
   dashboard, and the documented single-claim and queue commands work from a
   PowerShell terminal.
 - [x] `docs/STATUS.md` accurately lists implemented behaviour, commands, known
-  pilot limitations and the fact that all NLNG-inspired data and authority are
+  pilot limitations and the fact that all H-LNG-inspired data and authority are
   synthetic.
 - [x] `npm run check:python` and `npm run check:ts` pass: Ruff, Pyright, Pytest
   with 80% coverage, Prettier, ESLint, TypeScript and Vitest with 80% coverage.
 
 ## Explicitly out of scope
 
-This pilot will not add sign-in, live NLNG or insurer integrations, real
+This pilot will not add sign-in, live H-LNG or insurer integrations, real
 payments, outbound communications, claims-manual retrieval, end-to-end browser
 automation, production cloud
 deployment, legal/engineering/environmental determinations beyond supplied

@@ -163,7 +163,7 @@ export function App() {
           <span className="brand-mark">UC</span>
           <div>
             <strong>UnderCover</strong>
-            <small>NLNG-inspired insurance claims pilot</small>
+            <small>H-LNG-inspired insurance claims pilot</small>
           </div>
         </div>
         <nav aria-label="Primary navigation">

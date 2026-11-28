@@ -1,7 +1,7 @@
-# Synthetic NLNG-inspired claims data
+# Synthetic H-LNG-inspired claims data
 
 This directory contains invented records for the UnderCover educational pilot.
-It is not connected to Nigeria LNG Limited, an insurer, a broker or an
+It is not connected to Honrado LNG Limited, an insurer, a broker or an
 operational system. Every contract, asset, incident, person and amount is
 synthetic, and all claim amounts are in US dollars.
 

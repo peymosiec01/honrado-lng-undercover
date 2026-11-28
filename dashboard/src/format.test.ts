@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { localDate, localDateTime, money } from "./format";
 
-it("formats USD amounts for the Nigerian locale", () => {
+it("formats USD amounts with British separators", () => {
   expect(money(1250)).toContain("USD");
   expect(money("1250")).toContain("1,250.00");
 });

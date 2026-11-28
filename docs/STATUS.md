@@ -1,7 +1,7 @@
 # Status
 
 The Week 1 Day 3 pilot is implemented. UnderCover is an independent educational
-simulation using synthetic NLNG-inspired records; it is not an NLNG system and
+simulation using synthetic H-LNG-inspired records; it is not an H-LNG system and
 has no connection to an insurer, broker, operational system or payment network.
 
 ## What is built
@@ -11,7 +11,7 @@ has no connection to an insurer, broker, operational system or payment network.
 - `backend/`: FastAPI and SQLite queue, full claim context, public audit events,
   exact decimal settlement calculation, approve/decline/refer decisions,
   handler sign-off and backend-controlled simulated payment.
-- `agent/`: the NLNG Insurance Claims Agent built with LangChain `create_agent`.
+- `agent/`: the H-LNG Insurance Claims Agent built with LangChain `create_agent`.
   It accesses claim context and instructions only through backend API tools.
 - `dashboard/`: a responsive React handler workspace with queue, claim detail,
   evidence, policy and financial views, processing activity, read-only agent
@@ -83,7 +83,7 @@ source fixtures.
 
 ## Pilot limitations
 
-There is no sign-in, real payment, live NLNG data, external communication,
+There is no sign-in, real payment, live H-LNG data, external communication,
 claims-manual retrieval, production deployment or automated legal,
 engineering, environmental or safety determination. Material or ambiguous
 matters are referred for human or specialist review. Later course briefs are

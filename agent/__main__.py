@@ -1,4 +1,4 @@
-"""Run the NLNG Insurance Claims Agent from the command line."""
+"""Run the H-LNG Insurance Claims Agent from the command line."""
 
 from agent.main import cli
 

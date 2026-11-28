@@ -1,4 +1,4 @@
-"""The NLNG Insurance Claims Agent and command-line entry point."""
+"""The H-LNG Insurance Claims Agent and command-line entry point."""
 
 import json
 import os
