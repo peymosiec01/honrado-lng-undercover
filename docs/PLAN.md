@@ -83,19 +83,19 @@ Expected code changes are under `backend/`, with tests under `backend/tests/`.
 
 Success criteria:
 
-- [ ] Starting with an empty test database imports the runtime seed data once;
+- [x] Starting with an empty test database imports the runtime seed data once;
   restarting preserves decisions and audit records without duplicating claims.
-- [ ] `GET /api/claims` returns the queue in stable queue order with identifiers,
+- [x] `GET /api/claims` returns the queue in stable queue order with identifiers,
   coverage class, claimed amount and current status.
-- [ ] `GET /api/claims/CLM-1001` returns its complete joined assessment context,
+- [x] `GET /api/claims/CLM-1001` returns its complete joined assessment context,
   while an unknown identifier returns `404`.
-- [ ] `GET /api/claims/CLM-1001/audit` returns chronological, public processing
+- [x] `GET /api/claims/CLM-1001/audit` returns chronological, public processing
   events without model chain-of-thought or private reasoning.
-- [ ] `GET /api/agent/instructions` returns the exact read-only instructions
+- [x] `GET /api/agent/instructions` returns the exact read-only instructions
   used by the agent and does not include the claims manual or evaluation data.
-- [ ] The generated OpenAPI document has a unique explicit `operation_id` and a
+- [x] The generated OpenAPI document has a unique explicit `operation_id` and a
   one-line description for every operation, with no optional request inputs.
-- [ ] `uv run pytest backend/tests -q` passes with at least 80% backend coverage.
+- [x] `uv run pytest backend/tests -q` passes with at least 80% backend coverage.
 
 ## Phase 3: Add deterministic decisions, sign-off and payment controls
 
