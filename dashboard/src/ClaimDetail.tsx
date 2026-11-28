@@ -190,7 +190,7 @@ export function ClaimDetail(props: Readonly<Props>) {
                 <div>
                   <strong>{event.message}</strong>
                   <small>
-                    {localDateTime(event.created_at)} WAT ·{" "}
+                    {localDateTime(event.created_at)} UTC+1 ·{" "}
                     {event.event_type.replaceAll("_", " ")}
                   </small>
                 </div>

@@ -180,7 +180,7 @@ view. Poll while a claim is in progress so agent events appear without a page
 reload. For over-threshold approvals, show the reason payment is blocked and an
 explicit handler sign-off action; never imply a real transfer of money.
 
-Use British English, en-GB date presentation, WAT times, USD claim amounts,
+Use British English, en-GB date presentation, UTC+1 times, USD claim amounts,
 accessible status labels in addition to colour, keyboard-operable controls and
 WCAG 2.2 AA colour contrast. Keep the UI dependency-light and fully typed.
 
