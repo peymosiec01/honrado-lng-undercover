@@ -1,0 +1,401 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;1,500&family=Open+Sans:wght@400;500;600&family=Roboto+Mono:wght@500&display=swap");
+
+:root {
+  color: #003d2b;
+  background: #f4f6f5;
+  font-family: "Open Sans", Arial, sans-serif;
+  font-synthesis: none;
+  --green: #00843d;
+  --forest: #003d2b;
+  --blue: #005b9a;
+  --yellow: #ffd200;
+  --red: #c62828;
+  --slate: #64748b;
+  --border: #dce5df;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+button {
+  font: inherit;
+}
+h1,
+h2,
+h3,
+strong {
+  font-family: "Montserrat", Arial, sans-serif;
+}
+h1 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+h2 {
+  margin: 0.15rem 0;
+  font-size: 1.65rem;
+}
+h3 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+.app-shell {
+  min-height: 100vh;
+}
+.site-header {
+  min-height: 72px;
+  padding: 0.75rem 2rem;
+  background: var(--green);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.site-header > div,
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.site-header small {
+  display: block;
+  margin-top: 0.1rem;
+  opacity: 0.9;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: white;
+  color: var(--green);
+  font:
+    700 0.9rem "Roboto Mono",
+    monospace;
+}
+.site-header button {
+  padding: 0.55rem 0.8rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+.site-header button.active {
+  background: #e6f3eb;
+  color: var(--forest);
+}
+.site-header button:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+.simulation-banner {
+  padding: 0.45rem 2rem;
+  background: var(--yellow);
+  color: var(--forest);
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+  min-height: calc(100vh - 105px);
+}
+.queue-panel {
+  padding: 1.5rem;
+  border-right: 1px solid var(--border);
+  background: white;
+}
+.queue-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+  margin-bottom: 1rem;
+}
+.queue-heading > span {
+  color: var(--slate);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--blue);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.claim-list {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.claim-card {
+  display: grid;
+  width: 100%;
+  gap: 0.35rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  color: var(--forest);
+  text-align: left;
+  cursor: pointer;
+}
+.claim-card:hover,
+.claim-card.selected {
+  border-color: var(--green);
+  background: #e6f3eb;
+}
+.claim-card-heading,
+.section-heading,
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.claim-class,
+.subtle,
+small {
+  color: var(--slate);
+  font-size: 0.8rem;
+}
+.money {
+  font:
+    500 0.85rem "Roboto Mono",
+    monospace;
+}
+.status,
+.decision {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border-radius: 999px;
+  padding: 0.24rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+.status-waiting {
+  background: #fff2a8;
+  color: #554700;
+}
+.status-in_progress {
+  background: #dceef9;
+  color: #003e69;
+}
+.status-waiting_for_sign_off {
+  background: #ffe4e4;
+  color: #8b1111;
+}
+.status-decided {
+  background: #e6f3eb;
+  color: #00612d;
+}
+.detail-pane {
+  min-width: 0;
+  padding: 1.75rem;
+}
+.claim-detail {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.panel,
+.sign-off {
+  margin: 1rem 0;
+  padding: 1.15rem;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 4px 16px rgb(0 61 43 / 6%);
+}
+.panel dl {
+  display: grid;
+  grid-template-columns: minmax(90px, 0.35fr) 1fr;
+  gap: 0.45rem 0.8rem;
+  margin-bottom: 0;
+}
+dt {
+  color: var(--slate);
+  font-size: 0.8rem;
+}
+dd {
+  margin: 0;
+}
+.metrics {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+.metrics div {
+  padding-right: 0.6rem;
+}
+.metrics dd {
+  margin-top: 0.25rem;
+  font:
+    500 1rem "Roboto Mono",
+    monospace;
+}
+.calculation {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  border-radius: 10px;
+  background: #f4f6f5;
+}
+.calculation p {
+  margin-bottom: 0;
+}
+.decision-approve {
+  background: #e6f3eb;
+  color: #00612d;
+}
+.decision-decline {
+  background: #ffe4e4;
+  color: #8b1111;
+}
+.decision-refer {
+  background: #fff2a8;
+  color: #554700;
+}
+.sign-off {
+  border: 2px solid var(--yellow);
+}
+.sign-off button {
+  border: 0;
+  border-radius: 9px;
+  padding: 0.7rem 1rem;
+  background: var(--green);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sign-off button:disabled {
+  background: var(--slate);
+  cursor: wait;
+}
+.success-message {
+  padding: 0.65rem;
+  border-radius: 8px;
+  background: #e6f3eb;
+  color: #00612d;
+  font-weight: 600;
+}
+.evidence-list {
+  display: grid;
+  gap: 0.6rem;
+}
+details {
+  padding: 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.timeline {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.timeline li {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 0.5rem;
+  padding-bottom: 0.85rem;
+}
+.timeline small {
+  display: block;
+  margin-top: 0.15rem;
+}
+.event-dot {
+  width: 10px;
+  height: 10px;
+  margin-top: 0.3rem;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.instructions-page,
+.error-state {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+}
+.instructions-page pre {
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid var(--border);
+  white-space: pre-wrap;
+  font-family: "Open Sans", sans-serif;
+  line-height: 1.6;
+}
+.empty-state {
+  padding: 1rem;
+  color: var(--slate);
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .site-header {
+    align-items: flex-start;
+    padding: 0.8rem 1rem;
+  }
+  .site-header > div small {
+    display: none;
+  }
+  .site-header nav {
+    gap: 0.2rem;
+  }
+  .site-header button {
+    padding-inline: 0.5rem;
+    font-size: 0.82rem;
+  }
+  .simulation-banner {
+    padding-inline: 1rem;
+  }
+  .workspace {
+    display: block;
+  }
+  .queue-panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 1rem;
+  }
+  .claim-list {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+  .claim-list li {
+    min-width: 270px;
+  }
+  .detail-pane {
+    padding: 1rem;
+  }
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.8rem !important;
+  }
+  .detail-header {
+    align-items: flex-start;
+  }
+}

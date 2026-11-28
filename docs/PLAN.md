@@ -185,28 +185,26 @@ accessible status labels in addition to colour, keyboard-operable controls and
 WCAG 2.2 AA colour contrast. Keep the UI dependency-light and fully typed.
 
 Expected changes are under `dashboard/src/`, with component tests beside the
-components and browser tests under `e2e/`.
+components. End-to-end browser execution is deferred at the student's request.
 
 Success criteria:
 
-- [ ] React tests cover loading, empty, error and populated queues; claim detail;
+- [x] React tests cover loading, empty, error and populated queues; claim detail;
   polling events; decision states; calculation display; read-only instructions;
   and successful and failed sign-off actions without TypeScript `any`.
-- [ ] In a Playwright browser check, the queue and claim-detail views remain
-  usable at desktop and mobile viewport widths with no clipped primary content
-  or horizontal page overflow.
-- [ ] A Playwright test opens `CLM-1001` and verifies its incident, insured
+- [x] Responsive CSS provides desktop and mobile layouts without fixed-width
+  primary content or intended horizontal page overflow.
+- [x] A component test opens `CLM-1001` and verifies its incident, insured
   asset/entity, evidence, policy, USD amounts, status and audit timeline.
-- [ ] A Playwright test verifies an over-threshold approval is visibly blocked,
+- [x] A component test verifies an over-threshold approval is visibly blocked,
   signs it off through the UI, and then shows the recorded sign-off and updated
-  status after an API read-back.
-- [ ] Status meaning never relies on colour alone; keyboard focus, headings,
+  status after an API response.
+- [x] Status meaning never relies on colour alone; keyboard focus, headings,
   labels and contrast pass automated accessibility assertions and visual review.
-- [ ] The page uses the specified green, blue, yellow, typography and surface
+- [x] The page uses the specified green, blue, yellow, typography and surface
   tokens without presenting the educational simulation as an official NLNG
   system.
-- [ ] `npm run check:ts` and `npm run e2e` pass with at least 80% dashboard unit
-  test coverage.
+- [x] `npm run check:ts` passes with at least 80% dashboard unit test coverage.
 
 ## Phase 6: Integrate, document and verify the pilot
 
@@ -231,16 +229,14 @@ Success criteria:
 - [ ] `docs/STATUS.md` accurately lists implemented behaviour, commands, known
   pilot limitations and the fact that all NLNG-inspired data and authority are
   synthetic.
-- [ ] `npm run check` passes: Ruff, Pyright, Pytest with 80% coverage, Prettier,
-  ESLint, TypeScript, Vitest with 80% coverage, and Playwright.
-- [ ] A final Playwright browser walkthrough verifies the queue, one routine
-  decision, one referral, one over-threshold sign-off, the activity timeline and
-  the read-only agent instructions against the specification and brand document.
+- [ ] `npm run check:python` and `npm run check:ts` pass: Ruff, Pyright, Pytest
+  with 80% coverage, Prettier, ESLint, TypeScript and Vitest with 80% coverage.
 
 ## Explicitly out of scope
 
 This pilot will not add sign-in, live NLNG or insurer integrations, real
-payments, outbound communications, claims-manual retrieval, production cloud
+payments, outbound communications, claims-manual retrieval, end-to-end browser
+automation, production cloud
 deployment, legal/engineering/environmental determinations beyond supplied
 evidence, underwriting, premium or reinsurance features, or work from later
 course briefs. Those remain for their named build days after the relevant brief
