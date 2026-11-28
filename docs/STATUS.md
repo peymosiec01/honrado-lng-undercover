@@ -71,16 +71,24 @@ coverage.
 
 ## Reset local operational state
 
-Stop the development servers, verify the command is being run from this
-repository, then remove only the ignored local database:
+Run the UV project command from the repository root:
 
-```powershell
-Remove-Item -LiteralPath .\undercover.db
+```text
+uv run -m backend.reset
 ```
 
-The next backend start recreates the database from `data/`. This removes local
-decisions, audit events, sign-offs and simulated payments; it does not change the
-source fixtures.
+This single command:
+
+1. Stops listeners on ports 8000 and 5173 only when their command lines match
+   this pilot's Uvicorn and Vite processes. It refuses to terminate an unexpected
+   process using either port.
+2. Truncates local claim state, decisions, calculations, audit events, sign-offs
+   and simulated payments while preserving the SQLite schema and source fixtures.
+3. Runs `npm.cmd run dev` in the same terminal to start the backend and dashboard
+   again. Press `Ctrl+C` when you want to stop them.
+
+If no local database exists, the command skips truncation and starts the app;
+the backend creates and seeds the database from `data/`.
 
 ## Pilot limitations
 

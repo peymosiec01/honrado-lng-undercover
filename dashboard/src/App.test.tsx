@@ -22,9 +22,9 @@ function detail(status: ClaimStatus = "waiting"): ClaimDetail {
     sign_off_threshold: 100_000,
     coverage_class: { name: "Property Damage and Machinery Breakdown" },
     entity: {
-      name: "Bonny LNG Operations Limited",
+      name: "Honrado LNG Operations Limited",
       entity_type: "operator",
-      location: "Bonny Island",
+      location: "Honrado Island",
     },
     asset: {
       name: "Loading Jetty Transfer Arm LA-07",
@@ -44,7 +44,7 @@ function detail(status: ClaimStatus = "waiting"): ClaimDetail {
     },
     incident: {
       occurred_at: "2026-03-14T09:20:00+01:00",
-      location: "Bonny LNG Marine Terminal",
+      location: "Honrado LNG Marine Terminal",
       summary: "Actuator fractured",
       details: "The component fractured suddenly.",
       initial_cause: "Sudden fracture",
@@ -143,7 +143,7 @@ it("loads the queue, full claim and activity", async () => {
       name: "Loading arm actuator fracture",
     }),
   ).toBeDefined();
-  expect(screen.getByText("Bonny LNG Operations Limited")).toBeDefined();
+  expect(screen.getByText("Honrado LNG Operations Limited")).toBeDefined();
   expect(screen.getByText("Loading Jetty Transfer Arm LA-07")).toBeDefined();
   expect(screen.getByText("Engineering inspection report")).toBeDefined();
   expect(screen.getByText("Claim processing started")).toBeDefined();
